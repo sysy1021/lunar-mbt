@@ -1,0 +1,7 @@
+import {
+  "muse/lunar" @lunar,
+}
+
+options(
+  "is-main": true,
+)
