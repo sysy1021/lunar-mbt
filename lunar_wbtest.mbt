@@ -105,3 +105,80 @@ test "day and month names" {
   assert_eq(month_name(11, false), "冬月")
   assert_eq(month_name(6, true), "闰六月")
 }
+
+test "lunar festivals" {
+  let y = 2024
+  assert_eq(
+    lunar_festival({ year: y, month: 1, day: 1, is_leap_month: false }),
+    Some("春节"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 1, day: 15, is_leap_month: false }),
+    Some("元宵"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 2, day: 2, is_leap_month: false }),
+    Some("龙抬头"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 3, day: 3, is_leap_month: false }),
+    Some("上巳"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 5, day: 5, is_leap_month: false }),
+    Some("端午"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 7, day: 7, is_leap_month: false }),
+    Some("七夕"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 7, day: 15, is_leap_month: false }),
+    Some("中元"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 8, day: 15, is_leap_month: false }),
+    Some("中秋"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 9, day: 9, is_leap_month: false }),
+    Some("重阳"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 12, day: 8, is_leap_month: false }),
+    Some("腊八"),
+  )
+  assert_eq(
+    lunar_festival({ year: y, month: 12, day: 23, is_leap_month: false }),
+    Some("小年"),
+  )
+}
+
+test "non-festival days and leap months have no festival" {
+  assert_eq(
+    lunar_festival({ year: 2024, month: 4, day: 18, is_leap_month: false }),
+    None,
+  )
+  assert_eq(
+    lunar_festival({ year: 2024, month: 8, day: 16, is_leap_month: false }),
+    None,
+  )
+  // A leap month never hosts a festival, even on a festival day number.
+  assert_eq(
+    lunar_festival({ year: 2023, month: 2, day: 2, is_leap_month: true }),
+    None,
+  )
+  assert_eq(
+    lunar_festival({ year: 2025, month: 6, day: 5, is_leap_month: true }),
+    None,
+  )
+}
+
+test "festival of a converted solar date" {
+  // 2024-09-17 was Mid-Autumn Festival.
+  assert_eq(lunar_festival(solar_to_lunar(2024, 9, 17)), Some("中秋"))
+  // 2025-01-29 was Spring Festival.
+  assert_eq(lunar_festival(solar_to_lunar(2025, 1, 29)), Some("春节"))
+  // 2025-05-31 was Dragon Boat Festival.
+  assert_eq(lunar_festival(solar_to_lunar(2025, 5, 31)), Some("端午"))
+}
