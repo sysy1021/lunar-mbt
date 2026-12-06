@@ -7,18 +7,18 @@
 ///   1 = 30 days, 0 = 29 days
 
 #derive(Eq, Debug)
-pub struct LunarDate {
-  pub year : Int
-  pub month : Int // 1..12
-  pub day : Int // 1..30
-  pub is_leap_month : Bool
+pub(all) struct LunarDate {
+  year : Int
+  month : Int // 1..12
+  day : Int // 1..30
+  is_leap_month : Bool
 }
 
 #derive(Eq, Debug)
-pub struct SolarDate {
-  pub year : Int
-  pub month : Int
-  pub day : Int
+pub(all) struct SolarDate {
+  year : Int
+  month : Int
+  day : Int
 }
 
 fn lunar_info_table() -> Array[Int] {
