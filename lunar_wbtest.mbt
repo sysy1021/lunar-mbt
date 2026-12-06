@@ -203,3 +203,31 @@ test "weekday names" {
   assert_eq(weekday_name(6), "星期六")
   assert_eq(weekday_name(weekday(2026, 2, 17)), "星期二")
 }
+
+test "checked conversion inside the supported range" {
+  assert_eq(
+    solar_to_lunar_checked(2024, 2, 10),
+    Some({ year: 2024, month: 1, day: 1, is_leap_month: false }),
+  )
+  // Lower edge: the base date itself is supported.
+  assert_eq(
+    solar_to_lunar_checked(1900, 1, 31),
+    Some({ year: 1900, month: 1, day: 1, is_leap_month: false }),
+  )
+  // Upper edge: the last supported day still converts.
+  let last = solar_to_lunar_checked(2100, 12, 31)
+  assert_true(last is Some(_))
+  assert_eq(
+    last,
+    Some({ year: 2100, month: 11, day: 30, is_leap_month: false }),
+  )
+}
+
+test "checked conversion outside the supported range" {
+  // One day before the base date.
+  assert_eq(solar_to_lunar_checked(1900, 1, 30), None)
+  assert_eq(solar_to_lunar_checked(1899, 12, 31), None)
+  // One day after the last supported day.
+  assert_eq(solar_to_lunar_checked(2101, 1, 1), None)
+  assert_eq(solar_to_lunar_checked(2200, 6, 15), None)
+}

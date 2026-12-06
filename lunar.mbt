@@ -148,6 +148,22 @@ pub fn solar_to_lunar(year : Int, month : Int, day : Int) -> LunarDate {
   { year: ly, month: lm, day: offset + 1, is_leap_month: cur_leap }
 }
 
+/// Checked version of `solar_to_lunar`: returns `None` when the Gregorian
+/// date is outside the supported range 1900-01-31 .. 2100-12-31.
+pub fn solar_to_lunar_checked(
+  year : Int,
+  month : Int,
+  day : Int
+) -> LunarDate? {
+  let days = days_from_civil(year, month, day)
+  if days < days_from_civil(1900, 1, 31) ||
+    days > days_from_civil(2100, 12, 31) {
+    None
+  } else {
+    Some(solar_to_lunar(year, month, day))
+  }
+}
+
 /// Convert a lunar date back to the Gregorian date.
 pub fn lunar_to_solar(date : LunarDate) -> SolarDate {
   let mut offset = 0
