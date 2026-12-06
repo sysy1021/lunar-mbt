@@ -8,9 +8,17 @@ A Chinese lunar calendar （农历） library written in MoonBit.
 
 - `solar_to_lunar` — Gregorian date → lunar date （含闰月标记）
 - `lunar_to_solar` — lunar date → Gregorian date
+- `solar_to_lunar_checked` — range-checked conversion returning `None`
+  outside 1900-01-31..2100-12-31
 - `leap_month` / `leap_days` / `month_days` / `year_days` — calendar facts
 - `ganzhi` （干支）, `zodiac` （生肖）
 - `month_name` / `day_name` / `format_lunar` — Chinese rendering, e.g. `甲辰年正月初一`
+- `solar_term` / `solar_term_name` — the 24 solar terms （二十四节气） for
+  2001–2100, computed with the standard `[Y*D+C]-L` formula plus documented
+  one-day exception corrections
+- `lunar_festival` — traditional festivals （春节、元宵、端午、中秋、重阳……)
+  for a lunar date; leap months never host a festival
+- `weekday` / `weekday_name` — day of the week for Gregorian dates
 
 ## Example
 
@@ -44,9 +52,12 @@ let d = @lunar.solar_to_lunar(2024, 2, 10)
 moon test
 ```
 
-15 test cases cover Spring Festival dates across 1900–2026, Mid-Autumn
+27 test cases cover Spring Festival dates across 1900–2026, Mid-Autumn
 Festival, famous leap months (2020 leap April, 2023 leap February, 2025 leap
-June), and both conversion directions round-tripping.
+June), both conversion directions round-tripping, all 24 solar terms of 2025
+against the almanac, every traditional festival, known weekdays, and the
+edges of the supported range. CI (GitHub Actions) runs `moon check` and
+`moon test` on every push and pull request to `main`.
 
 ## How it works
 
