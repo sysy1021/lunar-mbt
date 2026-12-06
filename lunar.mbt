@@ -8,17 +8,17 @@
 
 #derive(Eq, Debug)
 pub struct LunarDate {
-  year : Int
-  month : Int // 1..12
-  day : Int // 1..30
-  is_leap_month : Bool
+  pub year : Int
+  pub month : Int // 1..12
+  pub day : Int // 1..30
+  pub is_leap_month : Bool
 }
 
 #derive(Eq, Debug)
 pub struct SolarDate {
-  year : Int
-  month : Int
-  day : Int
+  pub year : Int
+  pub month : Int
+  pub day : Int
 }
 
 fn lunar_info_table() -> Array[Int] {
