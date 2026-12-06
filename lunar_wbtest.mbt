@@ -182,3 +182,24 @@ test "festival of a converted solar date" {
   // 2025-05-31 was Dragon Boat Festival.
   assert_eq(lunar_festival(solar_to_lunar(2025, 5, 31)), Some("端午"))
 }
+
+test "weekday of known dates" {
+  // 1970-01-01 was a Thursday.
+  assert_eq(weekday(1970, 1, 1), 4)
+  // 2000-01-01 was a Saturday.
+  assert_eq(weekday(2000, 1, 1), 6)
+  // 2024-02-10 (Spring Festival) was a Saturday.
+  assert_eq(weekday(2024, 2, 10), 6)
+  // 2026-02-17 (Spring Festival) is a Tuesday.
+  assert_eq(weekday(2026, 2, 17), 2)
+  // 1900-01-31, the conversion base date, was a Wednesday.
+  assert_eq(weekday(1900, 1, 31), 3)
+}
+
+test "weekday names" {
+  assert_eq(weekday_name(0), "星期日")
+  assert_eq(weekday_name(1), "星期一")
+  assert_eq(weekday_name(4), "星期四")
+  assert_eq(weekday_name(6), "星期六")
+  assert_eq(weekday_name(weekday(2026, 2, 17)), "星期二")
+}
