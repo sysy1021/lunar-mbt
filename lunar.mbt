@@ -148,13 +148,40 @@ pub fn solar_to_lunar(year : Int, month : Int, day : Int) -> LunarDate {
   { year: ly, month: lm, day: offset + 1, is_leap_month: cur_leap }
 }
 
+/// Whether a Gregorian year is a leap year.
+fn gregorian_leap_year(year : Int) -> Bool {
+  (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+}
+
+/// Days in a Gregorian month; 0 when `month` is outside 1..12.
+fn gregorian_month_days(year : Int, month : Int) -> Int {
+  match month {
+    1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+    4 | 6 | 9 | 11 => 30
+    2 => if gregorian_leap_year(year) { 29 } else { 28 }
+    _ => 0
+  }
+}
+
+/// Whether a Gregorian date actually exists (month in 1..12 and day in
+/// 1..days-of-month). `days_from_civil` on its own normalizes impossible
+/// dates (2026-02-30 becomes 2026-03-02), so checked conversions must
+/// validate with this first.
+pub fn is_valid_solar_date(year : Int, month : Int, day : Int) -> Bool {
+  month >= 1 && month <= 12 && day >= 1 && day <= gregorian_month_days(year, month)
+}
+
 /// Checked version of `solar_to_lunar`: returns `None` when the Gregorian
-/// date is outside the supported range 1900-01-31 .. 2100-12-31.
+/// date does not exist (e.g. 2026-02-30) or is outside the supported
+/// range 1900-01-31 .. 2100-12-31.
 pub fn solar_to_lunar_checked(
   year : Int,
   month : Int,
   day : Int
 ) -> LunarDate? {
+  if !is_valid_solar_date(year, month, day) {
+    return None
+  }
   let days = days_from_civil(year, month, day)
   if days < days_from_civil(1900, 1, 31) ||
     days > days_from_civil(2100, 12, 31) {
